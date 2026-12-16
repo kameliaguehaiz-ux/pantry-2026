@@ -9,6 +9,9 @@ import 'package:pantry/ui/product_detail_page.dart';
 import 'package:pantry/ui/search_page.dart';
 import 'package:pantry/ui/stock_page.dart';
 
+import 'package:pantry/blocs/search_bloc.dart';
+import 'package:pantry/injection.dart';
+
 /// Table de routage de l'application.
 ///
 /// Une fiche ouverte par `go` a sa propre URL, ce que `push`
@@ -63,9 +66,12 @@ GoRouter createRouter() {
           ),
           GoRoute(
             path: 'search',
-            pageBuilder: (context, state) => const MaterialPage(
+            pageBuilder: (context, state) => MaterialPage(
               name: 'search',
-              child: SearchPage(),
+              child: BlocProvider<SearchBloc>(
+                create: (_) => getIt<SearchBloc>(),
+                child: const SearchPage(),
+              ),
             ),
           ),
           GoRoute(

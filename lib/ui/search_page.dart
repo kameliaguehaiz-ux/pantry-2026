@@ -24,16 +24,13 @@ import 'package:pantry/ui/widgets/product_image.dart';
 ///
 /// Un résultat touché ouvre le formulaire d'ajout, qui écrit lui-même dans le
 /// stock : l'écran n'attend aucune valeur en retour.
+
+
 class SearchPage extends StatelessWidget {
   const SearchPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => SearchBloc(context.read<ProductRepository>()),
-      child: const _SearchView(),
-    );
-  }
+  Widget build(BuildContext context) => const _SearchView();
 }
 
 class _SearchView extends StatefulWidget {
