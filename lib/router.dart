@@ -9,6 +9,7 @@ import 'package:pantry/ui/product_detail_page.dart';
 import 'package:pantry/ui/search_page.dart';
 import 'package:pantry/ui/stock_page.dart';
 
+import 'package:pantry/ui/login_page.dart';
 import 'package:pantry/blocs/search_bloc.dart';
 import 'package:pantry/injection.dart';
 
@@ -72,6 +73,13 @@ GoRouter createRouter() {
                 create: (_) => getIt<SearchBloc>(),
                 child: const SearchPage(),
               ),
+            ),
+          ),
+          GoRoute(
+            path: 'login',
+            pageBuilder: (context, state) => const MaterialPage(
+              name: 'login',
+              child: LoginPage(),
             ),
           ),
           GoRoute(

@@ -2,6 +2,8 @@ import 'package:dio/dio.dart';
 
 import 'package:pantry/data/api_failure.dart';
 
+import 'package:injectable/injectable.dart';
+
 /// Les jetons délivrés par le service à la connexion.
 class AuthTokens {
   const AuthTokens({
@@ -27,6 +29,7 @@ class AuthTokens {
 /// de passe contre des jetons, et ne fait rien d'autre : il ne conserve pas
 /// les jetons, et ne les pose sur aucune requête. Les ranger, puis les
 /// présenter, est le travail de l'exercice 2.
+@lazySingleton
 class AuthRepository {
   AuthRepository(this._dio);
 
